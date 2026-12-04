@@ -80,16 +80,16 @@ const claudio   = diff(claudioC, milano, svizzera, ...t1, ...COMUNI.claudioCut);
 
 const G = '#1a9a45';
 const zones = [
-  {id:'jonathan', name:'Jonathan — Asti/Alba/Alessandria + Mondovì', sub:'Mombercelli 40 km + Mondovì 38 km (Cuneo, Saluzzo, Savigliano, Fossano, Bra), senza 9 comuni a condominio (Alba, Asti, Alessandria, Acqui, Casale, Novi, Valenza, Cuneo città, Savigliano città) · 35-64: 287–338k', aud:'312k', geo:jonathan, color:G, on:true, pin:[44.8200,8.3100]},
-  {id:'antonioA', name:'Antonio — Rivanazzano', sub:'Rivanazzano 35 km, senza Tortona, Pavia città e zona Jonathan · 35-64: 104–123k', aud:'113k', geo:antonioA, color:'#0f7a35', on:true, pin:[44.9308,9.0126]},
-  {id:'claudio', name:'Claudio — Seregno/Varese/Novara', sub:'Seregno 20 km (senza la parte est: Vimercate, Merate, Arcore, Brugherio…) + Varese 15 km + Busto/Gallarate/Legnano 12 km + Somma Lombardo/Sesto Calende/Oleggio 12 km + Novara 15 km, senza Milano, Svizzera e comuni a condominio · 35-64: 752–885k', aud:'818k', geo:claudio, color:'#27b05a', on:true, pin:[45.6494,9.2054]},
-  {id:'enrico', name:'Enrico — Carpi (piccola)', sub:'Carpi 15 km, senza Modena città · 35-64: 121–142k', aud:'131k', geo:enrico, color:'#148a3c', on:true, pin:[44.7834,10.8850]},
+  {id:'jonathan', name:'Zona Jonathan (2 commerciali) — Asti/Alba/Alessandria + Mondovì', sub:'Mombercelli 40 km + Mondovì 38 km (Cuneo, Saluzzo, Savigliano, Fossano, Bra), senza 9 comuni a condominio (Alba, Asti, Alessandria, Acqui, Casale, Novi, Valenza, Cuneo città, Savigliano città) · 35-64: 287–338k', aud:'312k', geo:jonathan, color:G, on:true, pin:[44.8200,8.3100]},
+  {id:'antonioA', name:'Antonio (1 commerciale) — Rivanazzano, riceve anche parte dei lead della zona Jonathan', sub:'Rivanazzano 35 km, senza Tortona, Pavia città e zona Jonathan · 35-64: 104–123k', aud:'113k', geo:antonioA, color:'#0f7a35', on:true, pin:[44.9308,9.0126]},
+  {id:'claudio', name:'Zona Claudio (2 commerciali) — Seregno/Varese/Novara', sub:'Seregno 20 km (senza la parte est: Vimercate, Merate, Arcore, Brugherio…) + Varese 15 km + Busto/Gallarate/Legnano 12 km + Somma Lombardo/Sesto Calende/Oleggio 12 km + Novara 15 km, senza Milano, Svizzera e comuni a condominio · 35-64: 752–885k', aud:'818k', geo:claudio, color:'#27b05a', on:true, pin:[45.6494,9.2054]},
+  {id:'enrico', name:'Enrico (1 commerciale) — Carpi, zona piccola', sub:'Carpi 15 km, senza Modena città · 35-64: 121–142k', aud:'131k', geo:enrico, color:'#148a3c', on:true, pin:[44.7834,10.8850]},
 ];
 
 const layers = {};
 zones.forEach(z => {
   const g = L.geoJSON(z.geo, {style:{color:'#3dff7a', weight:3, dashArray:z.dash||null, fillColor:z.color, fillOpacity:.2}});
-  const short = z.name.split(' — ')[0];
+  const short = z.name.split(' — ')[0].replace(/^Zona /,'').replace(/ \(.*\)/,'');
   const m = L.marker(z.pin, {opacity:0}).bindTooltip(`<b>${short}</b><br>35-64: ≈ ${z.aud}`,
     {permanent:true, direction:'center', className:'tag'});
   layers[z.id] = L.layerGroup([g, m]);
