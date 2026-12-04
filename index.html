@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="robots" content="noindex,nofollow,noarchive">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Tutto Tetto — Zone di copertura ads (2026-12-04)</title>
+<title>Tutto Tetto — Piano zone ads (versione finale, 2026-12-04)</title>
 <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
 <style>
   html,body{margin:0;height:100%;font-family:system-ui,Segoe UI,Arial,sans-serif}
@@ -25,6 +25,12 @@
   .vil{position:absolute;transform:translate(-50%,-50%);white-space:nowrap;text-align:center;font-size:11px;line-height:1.15;background:rgba(255,255,255,.88);border:1px solid #1a9a45;border-radius:4px;padding:1px 4px;color:#123;pointer-events:none}
   .leaflet-top.leaflet-left .leaflet-control{margin:8px 0 0 8px}
   .leaflet-control-zoom a{width:20px!important;height:20px!important;line-height:20px!important;font-size:14px!important}
+  .plan{width:100%;border-collapse:collapse;font-size:12px;margin:0 0 8px}
+  .plan th{text-align:left;color:#555;font-weight:600;border-bottom:1px solid #ddd;padding:2px 3px}
+  .plan td{padding:3px;border-bottom:1px solid #f0f0f0;vertical-align:top}
+  .plan td:last-child,.plan th:last-child{text-align:right;white-space:nowrap}
+  .plan tr.tot td{border-bottom:0;border-top:1px solid #ccc}
+  .note ul{margin:6px 0 0;padding-left:16px}.note li{margin:0 0 5px}.note summary{cursor:pointer}
   .tag{background:#fff;border:0;box-shadow:0 1px 4px rgba(0,0,0,.35);font-weight:600;border-radius:4px;padding:2px 6px}
 </style>
 </head>
@@ -36,13 +42,27 @@
     <button id="tg" aria-label="Apri o chiudi il pannello">−</button>
   </div>
   <div id="body">
-  <div style="margin:-4px 0 8px;color:#555">Età 35-64 · pubblico probabile sul cerchio</div>
+  <div style="margin:-4px 0 8px;color:#555">Versione finale 04/12/2026 · età 35-64 · pubblico probabile sul cerchio</div>
+  <table class="plan">
+    <tr><th>Gruppo di inserzioni</th><th>Chi</th><th>€/mese</th></tr>
+    <tr><td>1 · Piemonte sud + Oltrepò</td><td>2 comm. zona Jonathan + Antonio</td><td><b>520</b></td></tr>
+    <tr><td>2 · Lombardia nord-ovest</td><td>2 comm. zona Claudio</td><td><b>330</b></td></tr>
+    <tr><td>3 · Carpi</td><td>Enrico</td><td><b>150</b></td></tr>
+    <tr class="tot"><td>Totale</td><td>6 commerciali</td><td><b>1.000</b></td></tr>
+  </table>
   <div id="rows"></div>
-  <div class="note">
-    Verde = dove arrivano le inserzioni. Rosso = comuni esclusi perché prevalgono i condomini (dati ISTAT 2021: quota di abitazioni in edifici da 1-2 unità), più Milano città, Genova e Svizzera; grigio = comuni tolti da Claudio per bilanciare il budget. Passa il mouse su un comune rosso per vedere la sua quota. Zoomando compaiono per ogni comune incluso le villette (abitazioni in edifici da 1-2 unità, ISTAT 2021, comprese quelle non occupate) e la loro quota.
-    Età fissa 35-64, nessun interesse. Pubblico = utenti Meta attivi al mese (centro della stima di Meta, 2026-12-04). Confine svizzero e raggio delle città
-    sono indicativi; su Meta valgono i pin e le esclusioni del file di studio.
-  </div>
+  <details class="note" open><summary><b>Considerazioni</b></summary>
+    <ul>
+      <li><b>Impostazioni:</b> età 35-64, nessun interesse, solo i 2 video (niente carosello). I lead WhatsApp arrivano a Jonathan e Claudio, che li smistano.</li>
+      <li><b>Zone ferme 3-4 settimane:</b> ogni modifica a zona o età fa ripartire l'apprendimento del gruppo. Il ribilancio si fa col budget, a passi di circa il 20%, dopo 14 giorni, guardando gli appuntamenti nel CRM.</li>
+      <li><b>Comuni esclusi (rosso):</b> quelli dove prevalgono i condomini, secondo ISTAT 2021 (meno del 25% delle abitazioni in edifici da 1-2 unità e oltre 10mila abitazioni; per Seregno sotto il 15%). Con le città grandi perdiamo circa 133mila villette: si accetta per tagliare le richieste da condominio. Consigliata anche una domanda nel modulo, "casa indipendente o condominio?".</li>
+      <li><b>Grigio:</b> parte est di Seregno tolta per bilanciare. 13 paesini lì dentro (Sulbiate, Mezzago, Sirtori…) non sono escludibili su Meta e restano inclusi.</li>
+      <li><b>Collegno:</b> la campagna attiva copre anche Saluzzo e Savigliano. Va decisa la pausa prima del lancio.</li>
+      <li><b>Limiti dei dati:</b> costo per lead e fasce d'età vengono da soli 6 lead di Collegno. Le villette ISTAT includono seconde case e case vuote. Il pubblico è la stima di Meta (±8%).</li>
+      <li><b>Liguria:</b> test rimandato. La costa è quasi tutta a condominio, e se si fa sarà un gruppo a parte da circa 70 €/mese, preso dal gruppo 1. Lo trovi spento nel pannello.</li>
+      <li><b>Legenda:</b> verde = zona servita; zoomando compaiono le villette per comune; passa il mouse sui comuni rossi per la loro quota. Il confine svizzero è indicativo.</li>
+    </ul>
+  </details>
   </div>
 </div>
 
@@ -75,15 +95,17 @@ const t1 = COMUNI.claudioB;
 const jonathan = diff(jonathanC, ...COMUNI.jonathan);
 const antonioA = diff(circ(44.9308, 9.0126, 35), jonathanC, milano, ...COMUNI.antonio);
 const claudioC  = [circ(45.6494, 9.2054, 20), circ(45.8000, 8.8200, 15), circ(45.6200, 8.8500, 12), circ(45.4500, 8.6200, 15), circ(45.6900, 8.6500, 12)].reduce((a,b)=>turf.union(a,b));
+const liguria   = diff(turf.union(circ(44.2800, 8.4000, 20), circ(44.0600, 8.1700, 15)), jonathanC);
 const enrico    = diff(circ(44.7834, 10.8850, 15), ...COMUNI.enrico);
 const claudio   = diff(claudioC, milano, svizzera, ...t1, ...COMUNI.claudioCut);
 
 const G = '#1a9a45';
 const zones = [
-  {id:'jonathan', name:'Zona Jonathan (2 commerciali) — Asti/Alba/Alessandria + Mondovì', sub:'Mombercelli 40 km + Mondovì 38 km (Cuneo, Saluzzo, Savigliano, Fossano, Bra), senza 9 comuni a condominio (Alba, Asti, Alessandria, Acqui, Casale, Novi, Valenza, Cuneo città, Savigliano città) · 35-64: 287–338k', aud:'312k', geo:jonathan, color:G, on:true, pin:[44.8200,8.3100]},
-  {id:'antonioA', name:'Antonio (1 commerciale) — Rivanazzano, riceve anche parte dei lead della zona Jonathan', sub:'Rivanazzano 35 km, senza Tortona, Pavia città e zona Jonathan · 35-64: 104–123k', aud:'113k', geo:antonioA, color:'#0f7a35', on:true, pin:[44.9308,9.0126]},
-  {id:'claudio', name:'Zona Claudio (2 commerciali) — Seregno/Varese/Novara', sub:'Seregno 20 km (senza la parte est: Vimercate, Merate, Arcore, Brugherio…) + Varese 15 km + Busto/Gallarate/Legnano 12 km + Somma Lombardo/Sesto Calende/Oleggio 12 km + Novara 15 km, senza Milano, Svizzera e comuni a condominio · 35-64: 752–885k', aud:'818k', geo:claudio, color:'#27b05a', on:true, pin:[45.6494,9.2054]},
-  {id:'enrico', name:'Enrico (1 commerciale) — Carpi, zona piccola', sub:'Carpi 15 km, senza Modena città · 35-64: 121–142k', aud:'131k', geo:enrico, color:'#148a3c', on:true, pin:[44.7834,10.8850]},
+  {id:'jonathan', name:'Zona Jonathan (2 commerciali) — gruppo 1', sub:'Mombercelli 40 km + Mondovì 38 km (Cuneo, Saluzzo, Savigliano, Fossano, Bra), senza 9 comuni a condominio (Alba, Asti, Alessandria, Acqui, Casale, Novi, Valenza, Cuneo città, Savigliano città) · 35-64: 287–338k', aud:'312k', geo:jonathan, color:G, on:true, pin:[44.8200,8.3100]},
+  {id:'antonioA', name:'Antonio (1 commerciale) — gruppo 1, riceve anche lead dalla zona Jonathan', sub:'Rivanazzano 35 km, senza Tortona, Pavia città e zona Jonathan · 35-64: 104–123k', aud:'113k', geo:antonioA, color:'#0f7a35', on:true, pin:[44.9308,9.0126]},
+  {id:'claudio', name:'Zona Claudio (2 commerciali) — gruppo 2', sub:'Seregno 20 km (senza la parte est: Vimercate, Merate, Arcore, Brugherio…) + Varese 15 km + Busto/Gallarate/Legnano 12 km + Somma Lombardo/Sesto Calende/Oleggio 12 km + Novara 15 km, senza Milano, Svizzera e comuni a condominio · 35-64: 752–885k', aud:'818k', geo:claudio, color:'#27b05a', on:true, pin:[45.6494,9.2054]},
+  {id:'enrico', name:'Enrico (1 commerciale) — gruppo 3', sub:'Carpi 15 km, senza Modena città · 35-64: 121–142k', aud:'131k', geo:enrico, color:'#148a3c', on:true, pin:[44.7834,10.8850]},
+  {id:'liguria', name:'Liguria — test rimandato', sub:'Savona/Finale 20 km + Albenga/Alassio 15 km, costa inclusa · 35-64: ≈ 52k · eventuale gruppo a parte da ~70 €/mese', aud:'52k', geo:liguria, color:'#4a90c2', dash:'4 4', on:false, pin:[44.2000,8.3000]},
 ];
 
 const layers = {};
