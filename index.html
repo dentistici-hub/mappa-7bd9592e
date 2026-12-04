@@ -50,8 +50,13 @@
 <script src="https://unpkg.com/@turf/turf@6.5.0/turf.min.js"></script>
 <script>
 const map = L.map('map').setView([45.2, 9.0], 8);
-L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Street_Map/MapServer/tile/{z}/{y}/{x}',
-  {maxZoom: 18, attribution: 'Tiles &copy; Esri'}).addTo(map);
+const ESRI = 'https://server.arcgisonline.com/ArcGIS/rest/services/';
+const stradale = L.tileLayer(ESRI+'World_Street_Map/MapServer/tile/{z}/{y}/{x}', {maxZoom: 18, attribution: 'Tiles &copy; Esri'});
+const satellite = L.layerGroup([
+  L.tileLayer(ESRI+'World_Imagery/MapServer/tile/{z}/{y}/{x}', {maxZoom: 18, attribution: 'Immagini &copy; Esri, Maxar, Earthstar Geographics'}),
+  L.tileLayer(ESRI+'Reference/World_Boundaries_and_Places/MapServer/tile/{z}/{y}/{x}', {maxZoom: 18})
+]).addTo(map);
+L.control.layers({'Satellite': satellite, 'Stradale': stradale}, null, {position:'bottomleft', collapsed:false}).addTo(map);
 
 // helpers: [lat,lng] -> turf [lng,lat]
 const circ = (lat, lng, km) => turf.circle([lng, lat], km, {steps: 96, units: 'kilometers'});
@@ -82,7 +87,7 @@ const zones = [
 
 const layers = {};
 zones.forEach(z => {
-  const g = L.geoJSON(z.geo, {style:{color:z.color, weight:2, dashArray:z.dash||null, fillColor:z.color, fillOpacity:.38}});
+  const g = L.geoJSON(z.geo, {style:{color:'#3dff7a', weight:3, dashArray:z.dash||null, fillColor:z.color, fillOpacity:.2}});
   const short = z.name.split(' — ')[0];
   const m = L.marker(z.pin, {opacity:0}).bindTooltip(`<b>${short}</b><br>35-64: ≈ ${z.aud}`,
     {permanent:true, direction:'center', className:'tag'});
